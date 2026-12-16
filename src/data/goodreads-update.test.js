@@ -56,15 +56,10 @@ describe("October 2026 Goodreads update", () => {
   test("stores unique Goodreads identities across both shelves", () => {
     const ids = [...books, ...toRead].map((book) => book.goodreadsId);
     expect(ids.every(Boolean)).toBe(true);
-    expect(new Set(ids).size).toBe(159);
+    expect(new Set(ids).size).toBe(162);
   });
 });
 describe("November 2026 Goodreads update", () => {
-  test("has 120 read, 3 currently reading, 36 to-read", () => {
-    expect(books).toHaveLength(123);
-    expect(books.filter((b) => b.finished === "Currently reading")).toHaveLength(3);
-    expect(toRead).toHaveLength(36);
-  });
   test("The Little Liar finished Nov 2026 rated 5", () => {
     const b = books.find((b) => b.goodreadsId === "112975105");
     expect(b?.finished).toBe("Nov 2026");
@@ -74,10 +69,50 @@ describe("November 2026 Goodreads update", () => {
     expect(toRead.some((b) => b.goodreadsId === "228110489")).toBe(false);
     expect(books.find((b) => b.goodreadsId === "228110489")?.rating).toBe(3.25);
   });
-  test("Circe is currently reading", () => {
-    expect(books.find((b) => b.goodreadsId === "35959740")?.finished).toBe("Currently reading");
-  });
   test("Funny Story (did not finish) is excluded", () => {
     expect([...books, ...toRead].some((b) => b.goodreadsId === "194802722")).toBe(false);
+  });
+});
+
+describe("December 2026 Goodreads update", () => {
+  test("has 123 read, 2 currently reading, and 37 to-read", () => {
+    expect(books).toHaveLength(125);
+    expect(books.filter((b) => b.finished === "Currently reading")).toHaveLength(2);
+    expect(toRead).toHaveLength(37);
+  });
+
+  test("finishes Circe in December with a 4.5 rating", () => {
+    const b = books.find((b) => b.goodreadsId === "35959740");
+    expect(b?.finished).toBe("Dec 2026");
+    expect(b?.rating).toBe(4.5);
+  });
+
+  test("moves The Little Prince and The Thinking Machine to the main shelf", () => {
+    expect(toRead.some((b) => ["157993", "211399783"].includes(b.goodreadsId))).toBe(false);
+    expect(books.find((b) => b.goodreadsId === "157993")?.finished).toBe("Dec 2026");
+    expect(books.find((b) => b.goodreadsId === "157993")?.rating).toBe(5);
+    expect(books.find((b) => b.goodreadsId === "211399783")?.finished).toBe("Nov 2026");
+    expect(books.find((b) => b.goodreadsId === "211399783")?.rating).toBe(4);
+  });
+
+  test("moves How to Win Friends to currently reading", () => {
+    expect(toRead.some((b) => b.goodreadsId === "4865")).toBe(false);
+    expect(books.find((b) => b.goodreadsId === "4865")?.finished).toBe("Currently reading");
+  });
+
+  test("adds the four new to-read books with their reviewed covers", () => {
+    const expected = new Map([
+      ["241434373", "https://covers.openlibrary.org/b/id/15203597-L.jpg"],
+      ["242528917", "https://covers.openlibrary.org/b/id/12725772-L.jpg"],
+      ["49127718", "https://covers.openlibrary.org/b/id/15589133-L.jpg"],
+      ["247546631", "https://covers.openlibrary.org/b/id/15249914-L.jpg"],
+    ]);
+    for (const [id, cover] of expected) {
+      expect(toRead.find((b) => b.goodreadsId === id)?.cover).toBe(cover);
+    }
+  });
+
+  test("removes the book no longer present in the export", () => {
+    expect([...books, ...toRead].some((b) => b.goodreadsId === "60222414")).toBe(false);
   });
 });

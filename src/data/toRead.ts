@@ -1,8 +1,112 @@
-// Generated from goodreads_library_export-3.csv — the to-read shelf.
+// Generated from goodreads_library_export-4.csv — the to-read shelf.
 
 import type { Book } from "./books";
 
 export const toRead: Book[] = [
+  {
+    "id": "gr-241434373",
+    "goodreadsId": "241434373",
+    "title": "The Infinity Machine: Demis Hassabis, DeepMind, and the Quest for Superintelligence",
+    "author": "Sebastian Mallaby",
+    "genres": [
+      "Nonfiction"
+    ],
+    "cover": "https://covers.openlibrary.org/b/id/15203597-L.jpg",
+    "year": 2026,
+    "blurb": "The Infinity Machine: Demis Hassabis, DeepMind, and the Quest for Superintelligence by Sebastian Mallaby.",
+    "rating": 0,
+    "finished": "Want to read",
+    "publisher": "Penguin Press",
+    "binding": "hardcover",
+    "finish": "matte",
+    "spine": "#1d246e",
+    "ink": "#faf7f0",
+    "face": "sans",
+    "caps": true,
+    "width": 21,
+    "height": 230,
+    "lean": 2.6,
+    "depth": -0.3,
+    "wear": 0.25
+  },
+  {
+    "id": "gr-242528917",
+    "goodreadsId": "242528917",
+    "title": "Lessons in Chemistry",
+    "author": "Bonnie Garmus",
+    "genres": [
+      "Fiction"
+    ],
+    "cover": "https://covers.openlibrary.org/b/id/12725772-L.jpg",
+    "year": 2023,
+    "blurb": "Lessons in Chemistry by Bonnie Garmus.",
+    "rating": 0,
+    "finished": "Want to read",
+    "publisher": "Penguin UK",
+    "binding": "paperback",
+    "finish": "gloss",
+    "spine": "#ff825a",
+    "ink": "#241f19",
+    "face": "mono",
+    "caps": true,
+    "width": 20,
+    "height": 206,
+    "lean": 3,
+    "depth": -3,
+    "wear": 0.27
+  },
+  {
+    "id": "gr-49127718",
+    "goodreadsId": "49127718",
+    "title": "Anxious People",
+    "author": "Fredrik Backman",
+    "genres": [
+      "Fiction"
+    ],
+    "cover": "https://covers.openlibrary.org/b/id/15589133-L.jpg",
+    "year": 2019,
+    "blurb": "Anxious People by Fredrik Backman.",
+    "rating": 0,
+    "finished": "Want to read",
+    "publisher": "Atria Publishing",
+    "binding": "hardcover",
+    "finish": "gloss",
+    "spine": "#424b7b",
+    "ink": "#faf7f0",
+    "face": "serif",
+    "caps": false,
+    "width": 19,
+    "height": 209,
+    "lean": 2.9,
+    "depth": -2.9,
+    "wear": 0.26
+  },
+  {
+    "id": "gr-247546631",
+    "goodreadsId": "247546631",
+    "title": "Taipei Story",
+    "author": "R.F. Kuang",
+    "genres": [
+      "Fiction"
+    ],
+    "cover": "https://covers.openlibrary.org/b/id/15249914-L.jpg",
+    "year": 2026,
+    "blurb": "Taipei Story by R.F. Kuang.",
+    "rating": 0,
+    "finished": "Want to read",
+    "publisher": "William Morrow",
+    "binding": "hardcover",
+    "finish": "gloss",
+    "spine": "#1b2b3c",
+    "ink": "#faf7f0",
+    "face": "mono",
+    "caps": false,
+    "width": 19,
+    "height": 232,
+    "lean": -3.1,
+    "depth": 3.5,
+    "wear": 0.24
+  },
   {
     "id": "gr-4406",
     "genres": [
@@ -26,33 +130,6 @@ export const toRead: Book[] = [
     "author": "John Steinbeck",
     "year": 1952,
     "publisher": "Penguin Books",
-    "rating": 0,
-    "finished": "Want to read"
-  },
-  {
-    "id": "gr-157993",
-    "genres": [
-      "Fantasy",
-      "Fiction"
-    ],
-    "cover": "https://covers.openlibrary.org/b/isbn/9780152023980-L.jpg",
-    "blurb": "The Little Prince by Antoine de Saint-Exupéry.",
-    "binding": "mass",
-    "finish": "gloss",
-    "spine": "#eacb97",
-    "ink": "#241f19",
-    "face": "serif",
-    "caps": true,
-    "width": 16,
-    "height": 202,
-    "lean": -2,
-    "depth": -1.6,
-    "wear": 0.27,
-    "goodreadsId": "157993",
-    "title": "The Little Prince",
-    "author": "Antoine de Saint-Exupéry",
-    "year": 1943,
-    "publisher": "Harcourt, Inc.",
     "rating": 0,
     "finished": "Want to read"
   },
@@ -220,33 +297,6 @@ export const toRead: Book[] = [
     "goodreadsId": "238226942"
   },
   {
-    "id": "tr-how-to-win-friends-influence-p-7",
-    "title": "How to Win Friends & Influence People",
-    "author": "Dale Carnegie",
-    "genres": [
-      "Nonfiction"
-    ],
-    "cover": "https://covers.openlibrary.org/b/isbn/9780671027032-L.jpg",
-    "year": 1936,
-    "blurb": "Available for the first time ever in trade paperback, Dale Carnegie's enduring classic, the inspirational personal development guide that shows how to achieve lifelong success. One of the top-selling books of all time, \"How to Win Friends & Influence People\" has sold more than 15 million copies in all its editions.",
-    "rating": 0,
-    "finished": "Want to read",
-    "publisher": "Gallery Books",
-    "binding": "paperback",
-    "finish": "matte",
-    "spine": "#c3c1b8",
-    "band": "#db9884",
-    "ink": "#241f19",
-    "face": "serif",
-    "caps": false,
-    "width": 16,
-    "height": 226,
-    "lean": -0.4,
-    "depth": -6.6,
-    "wear": 0.28,
-    "goodreadsId": "4865"
-  },
-  {
     "id": "tr-personality-isn-t-permanent-br-38",
     "title": "Personality Isn't Permanent: Break Free from Self-Limiting Beliefs and Rewrite Your Story",
     "author": "Benjamin P. Hardy",
@@ -326,33 +376,6 @@ export const toRead: Book[] = [
     "depth": -3.5,
     "wear": 0.35,
     "goodreadsId": "223400731"
-  },
-  {
-    "id": "tr-the-thinking-machine-jensen-hu-60",
-    "title": "The Thinking Machine: Jensen Huang, Nvidia, and the World's Most Coveted Microchip",
-    "author": "Stephen   Witt",
-    "genres": [
-      "Nonfiction"
-    ],
-    "cover": "https://covers.openlibrary.org/b/id/15131358-L.jpg",
-    "year": 2025,
-    "blurb": "\"The riveting investigative account of Nvidia, the tech company that has exploded in value for its artificial intelligence computing hardware, and Jensen Huang, Nvidia's charismatic, uncompromising CEO In June of 2024, spurred by the frenzy of investment following the launch of ChatGPT, and thirty-one years after its founding in a Denny's restaurant, Nvidia became the most-valuable corporation on Earth. In The Thinking Machine, acclaimed journalist Stephen Witt recounts the unlikely story of how a manufacturer of v",
-    "rating": 0,
-    "finished": "Want to read",
-    "publisher": "Viking",
-    "binding": "paperback",
-    "finish": "gloss",
-    "spine": "#1a7419",
-    "band": "#15770b",
-    "ink": "#faf7f0",
-    "face": "serif",
-    "caps": false,
-    "width": 16,
-    "height": 218,
-    "lean": -1.2,
-    "depth": -0.2,
-    "wear": 0.23,
-    "goodreadsId": "211399783"
   },
   {
     "id": "tr-breakneck-china-s-quest-to-eng-3",

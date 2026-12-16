@@ -1,4 +1,4 @@
-// Generated from goodreads_library_export-3.csv — real library data.
+// Generated from goodreads_library_export-4.csv — real library data.
 import midnightTrainCover from "@/assets/midnight-train-goodreads.asset.json";
 import streetwiseCover from "@/assets/streetwise-goodreads.asset.json";
 
@@ -31,6 +31,87 @@ export type Book = {
 };
 
 export const books: Book[] = [
+  {
+    "id": "tr-how-to-win-friends-influence-p-7",
+    "title": "How to Win Friends & Influence People",
+    "author": "Dale Carnegie",
+    "genres": [
+      "Nonfiction"
+    ],
+    "cover": "https://covers.openlibrary.org/b/isbn/9780671027032-L.jpg",
+    "year": 1936,
+    "blurb": "Available for the first time ever in trade paperback, Dale Carnegie's enduring classic, the inspirational personal development guide that shows how to achieve lifelong success. One of the top-selling books of all time, \"How to Win Friends & Influence People\" has sold more than 15 million copies in all its editions.",
+    "rating": 0,
+    "finished": "Currently reading",
+    "publisher": "Gallery Books",
+    "binding": "paperback",
+    "finish": "matte",
+    "spine": "#c3c1b8",
+    "band": "#db9884",
+    "ink": "#241f19",
+    "face": "serif",
+    "caps": false,
+    "width": 16,
+    "height": 226,
+    "lean": -0.4,
+    "depth": -6.6,
+    "wear": 0.28,
+    "goodreadsId": "4865"
+  },
+  {
+    "id": "gr-157993",
+    "genres": [
+      "Fantasy",
+      "Fiction"
+    ],
+    "cover": "https://covers.openlibrary.org/b/isbn/9780152023980-L.jpg",
+    "blurb": "The Little Prince by Antoine de Saint-Exupéry.",
+    "binding": "mass",
+    "finish": "gloss",
+    "spine": "#eacb97",
+    "ink": "#241f19",
+    "face": "serif",
+    "caps": true,
+    "width": 16,
+    "height": 202,
+    "lean": -2,
+    "depth": -1.6,
+    "wear": 0.27,
+    "goodreadsId": "157993",
+    "title": "The Little Prince",
+    "author": "Antoine de Saint-Exupéry",
+    "year": 1943,
+    "publisher": "Harcourt, Inc.",
+    "rating": 5,
+    "finished": "Dec 2026"
+  },
+  {
+    "id": "tr-the-thinking-machine-jensen-hu-60",
+    "title": "The Thinking Machine: Jensen Huang, Nvidia, and the World's Most Coveted Microchip",
+    "author": "Stephen   Witt",
+    "genres": [
+      "Nonfiction"
+    ],
+    "cover": "https://covers.openlibrary.org/b/id/15131358-L.jpg",
+    "year": 2025,
+    "blurb": "\"The riveting investigative account of Nvidia, the tech company that has exploded in value for its artificial intelligence computing hardware, and Jensen Huang, Nvidia's charismatic, uncompromising CEO In June of 2024, spurred by the frenzy of investment following the launch of ChatGPT, and thirty-one years after its founding in a Denny's restaurant, Nvidia became the most-valuable corporation on Earth. In The Thinking Machine, acclaimed journalist Stephen Witt recounts the unlikely story of how a manufacturer of v",
+    "rating": 4,
+    "finished": "Nov 2026",
+    "publisher": "Viking",
+    "binding": "paperback",
+    "finish": "gloss",
+    "spine": "#1a7419",
+    "band": "#15770b",
+    "ink": "#faf7f0",
+    "face": "serif",
+    "caps": false,
+    "width": 16,
+    "height": 218,
+    "lean": -1.2,
+    "depth": -0.2,
+    "wear": 0.23,
+    "goodreadsId": "211399783"
+  },
   {
     "id": "the-little-liar-22",
     "title": "The Little Liar",
@@ -2844,8 +2925,8 @@ export const books: Book[] = [
     "cover": "https://covers.openlibrary.org/b/id/8739376-L.jpg",
     "year": 2018,
     "blurb": "In the house of Helios, god of the sun and mightiest of the Titans, a daughter is born. But Circe is a strange child--not powerful, like her father, nor viciously alluring like her mother. Turning to the world of mortals for companionship, she discovers that she does possess power--the power of witchcraft, which can transform rivals into monsters and menace the gods themselves. Threatened, Zeus banishes her to a deserted island, where she hones her occult craft, tames wild beasts and crosses paths with many of the ",
-    "rating": 0,
-    "finished": "Currently reading",
+    "rating": 4.5,
+    "finished": "Dec 2026",
     "publisher": "Little, Brown and Company",
     "binding": "paperback",
     "finish": "matte",
@@ -2860,32 +2941,6 @@ export const books: Book[] = [
     "depth": 1.5,
     "wear": 0.34,
     "goodreadsId": "35959740"
-  },
-  {
-    "id": "i-may-be-wrong-and-other-wisdo-40",
-    "title": "I May Be Wrong: And Other Wisdoms From Life as a Forest Monk",
-    "author": "Björn Natthiko Lindeblad",
-    "genres": [
-      "Nonfiction"
-    ],
-    "cover": "https://covers.openlibrary.org/b/id/13731501-L.jpg",
-    "year": 2020,
-    "blurb": "I May Be Wrong: And Other Wisdoms From Life as a Forest Monk by Björn Natthiko Lindeblad.",
-    "rating": 0,
-    "finished": "Currently reading",
-    "publisher": "Bloomsbury Publishing",
-    "binding": "mass",
-    "finish": "gloss",
-    "spine": "#633559",
-    "ink": "#faf7f0",
-    "face": "sans",
-    "caps": false,
-    "width": 16,
-    "height": 209,
-    "lean": -1,
-    "depth": 3.6,
-    "wear": 0.25,
-    "goodreadsId": "60222414"
   },
   {
     "id": "jane-eyre-9",
