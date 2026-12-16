@@ -38,6 +38,7 @@ export type Database = {
           width: number
           year: number
         }
+        ComputedFields: never
         Insert: {
           author: string
           band?: string | null
