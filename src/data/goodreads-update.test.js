@@ -146,3 +146,15 @@ describe("December 21 Goodreads update", () => {
     expect([...books, ...toRead].some((b) => b.goodreadsId === "9160695")).toBe(false);
   });
 });
+
+describe("covers stored with the library", () => {
+  test("every Open Library cover on either shelf has its own stored copy", async () => {
+    const { coverAssets } = await import("./coverAssets.ts");
+    const { books } = await import("./books.ts");
+    const { toRead } = await import("./toRead.ts");
+    const missing = [...books, ...toRead]
+      .filter((b) => b.cover.includes("covers.openlibrary.org") && !coverAssets[b.cover])
+      .map((b) => b.title);
+    expect(missing).toEqual([]);
+  });
+});

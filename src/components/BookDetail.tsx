@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Book } from "@/data/books";
+import { coverUrls } from "@/data/covers";
 import { COVER_W, faceFont } from "./bookFaces";
 
 export type SpineRect = { left: number; top: number; width: number; height: number };
@@ -25,9 +26,27 @@ export function BookDetail({ book, books, rect, onIndex, onClose }: Props) {
     return () => cancelAnimationFrame(id);
   }, []);
 
+  // show the small shelf image (already downloaded) at once, then swap in
+  // the sharp one when it arrives, so the cover never waits on the network
+  const { full, thumb } = coverUrls(book.cover);
+  const [sharp, setSharp] = useState<string | null>(null);
+  useEffect(() => {
+    if (!full || thumb === full) return;
+    let live = true;
+    const im = new Image();
+    im.onload = () => {
+      if (live) setSharp(full);
+    };
+    im.src = full;
+    return () => {
+      live = false;
+    };
+  }, [full, thumb]);
+  const coverSrc = sharp === full ? full : thumb;
+
   const retract = () => {
     setOut(false);
-    window.setTimeout(onClose, 240);
+    window.setTimeout(onClose, 150);
   };
 
   useEffect(() => {
@@ -56,7 +75,7 @@ export function BookDetail({ book, books, rect, onIndex, onClose }: Props) {
         type="button"
         aria-label="Close"
         onClick={retract}
-        className="absolute inset-0 bg-background/70 backdrop-blur-xl transition-opacity duration-200"
+        className="absolute inset-0 bg-background/70 backdrop-blur-xl transition-opacity duration-150"
         style={{ opacity: out ? 1 : 0 }}
       />
 
@@ -76,7 +95,7 @@ export function BookDetail({ book, books, rect, onIndex, onClose }: Props) {
             height: rect.height,
             transformStyle: "preserve-3d",
             transformOrigin: "left center",
-            transition: "transform 320ms cubic-bezier(0.16, 1, 0.3, 1)",
+            transition: "transform 180ms cubic-bezier(0.16, 1, 0.3, 1)",
             transform: out
               ? `translate3d(${dx}px, ${dy}px, 0) scale(${scale}) rotateY(-90deg)`
               : "translate3d(0,0,0) scale(1) rotateY(-26deg)",
@@ -91,7 +110,7 @@ export function BookDetail({ book, books, rect, onIndex, onClose }: Props) {
             }}
           >
             {book.cover ? (
-              <img src={book.cover} alt={`${book.title} cover`} className="block h-full w-auto max-w-none" />
+              <img src={coverSrc} alt={`${book.title} cover`} className="block h-full w-auto max-w-none" />
             ) : (
               <div
                 className={`flex h-full w-full flex-col items-center justify-center gap-3 p-6 text-center ${faceFont[book.face]}`}
@@ -106,7 +125,7 @@ export function BookDetail({ book, books, rect, onIndex, onClose }: Props) {
       </div>
 
       <div
-        className="absolute overflow-y-auto transition-all duration-200"
+        className="absolute overflow-y-auto transition-all duration-150"
         style={{
           left: narrow ? 24 : vp.w * 0.5,
           right: 24,
@@ -114,7 +133,6 @@ export function BookDetail({ book, books, rect, onIndex, onClose }: Props) {
           maxHeight: narrow ? "46vh" : "64vh",
           opacity: out ? 1 : 0,
           transform: out ? "translateY(0)" : "translateY(16px)",
-          transitionDelay: "80ms",
         }}
       >
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">

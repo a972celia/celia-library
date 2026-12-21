@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import type { Book } from "@/data/books";
+import { coverUrls } from "@/data/covers";
 import { COVER_W, faceFont, finishSheen } from "./bookFaces";
 
 const PULL = 96;
@@ -21,11 +22,16 @@ export function BookSpine({ book, onOpen }: Props) {
     if (leaveTimer.current) window.clearTimeout(leaveTimer.current);
   }, []);
 
+  // shelf spines are tiny — use the small cover, not the sharp one
+  const { full, thumb } = coverUrls(book.cover);
+
   const enter = () => {
     if (leaveTimer.current) window.clearTimeout(leaveTimer.current);
     const r = ref.current?.getBoundingClientRect();
     if (r) setCard({ left: r.left + r.width / 2, top: r.top - 14 });
     setHover(true);
+    // start fetching the sharp cover before the click
+    if (full) new Image().src = full;
   };
 
   const leave = () => {
@@ -35,8 +41,6 @@ export function BookSpine({ book, onOpen }: Props) {
     }, 90);
   };
 
-  // shelf spines are tiny — load the small cover variant, not the large one
-  const thumb = book.cover ? book.cover.replace(/-L\.jpg$/, "-M.jpg") : "";
   const lean = hover ? 0 : book.lean;
   const translateZ = (hover ? PULL : 0) + book.depth;
   const translateY = hover ? LIFT : 0;
