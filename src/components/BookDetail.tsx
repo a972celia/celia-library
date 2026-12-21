@@ -27,7 +27,7 @@ export function BookDetail({ book, books, rect, onIndex, onClose }: Props) {
 
   const retract = () => {
     setOut(false);
-    window.setTimeout(onClose, 620);
+    window.setTimeout(onClose, 240);
   };
 
   useEffect(() => {
@@ -56,7 +56,7 @@ export function BookDetail({ book, books, rect, onIndex, onClose }: Props) {
         type="button"
         aria-label="Close"
         onClick={retract}
-        className="absolute inset-0 bg-background/70 backdrop-blur-xl transition-opacity duration-700"
+        className="absolute inset-0 bg-background/70 backdrop-blur-xl transition-opacity duration-200"
         style={{ opacity: out ? 1 : 0 }}
       />
 
@@ -76,7 +76,7 @@ export function BookDetail({ book, books, rect, onIndex, onClose }: Props) {
             height: rect.height,
             transformStyle: "preserve-3d",
             transformOrigin: "left center",
-            transition: "transform 900ms cubic-bezier(0.16, 1, 0.3, 1)",
+            transition: "transform 320ms cubic-bezier(0.16, 1, 0.3, 1)",
             transform: out
               ? `translate3d(${dx}px, ${dy}px, 0) scale(${scale}) rotateY(-90deg)`
               : "translate3d(0,0,0) scale(1) rotateY(-26deg)",
@@ -106,7 +106,7 @@ export function BookDetail({ book, books, rect, onIndex, onClose }: Props) {
       </div>
 
       <div
-        className="absolute overflow-y-auto transition-all duration-700"
+        className="absolute overflow-y-auto transition-all duration-200"
         style={{
           left: narrow ? 24 : vp.w * 0.5,
           right: 24,
@@ -114,7 +114,7 @@ export function BookDetail({ book, books, rect, onIndex, onClose }: Props) {
           maxHeight: narrow ? "46vh" : "64vh",
           opacity: out ? 1 : 0,
           transform: out ? "translateY(0)" : "translateY(16px)",
-          transitionDelay: "260ms",
+          transitionDelay: "80ms",
         }}
       >
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
