@@ -1,0 +1,2 @@
+REVOKE SELECT ON public.recommendations FROM anon, authenticated;
+GRANT SELECT (id, created_at, title, author, cover, year, publisher, binding, finish, spine, band, ink, face, caps, width, height, lean, depth, wear) ON public.recommendations TO anon, authenticated;

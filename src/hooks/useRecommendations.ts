@@ -4,8 +4,9 @@ import type { Book } from "@/data/books";
 
 type Row = {
   id: string;
-  recommender: string;
-  note: string | null;
+  // Names and notes are private: the public can no longer read them back.
+  recommender?: string;
+  note?: string | null;
   title: string;
   author: string;
   cover: string;
@@ -35,8 +36,8 @@ function toBook(r: Row): Book {
     year: r.year,
     blurb: r.note ?? "",
     rating: 0,
-    finished: `Recommended by ${r.recommender}`,
-    recommender: r.recommender,
+    finished: `Recommended by ${r.recommender ?? "a visitor"}`,
+    recommender: r.recommender ?? "a visitor",
     publisher: r.publisher,
     binding: r.binding as Book["binding"],
     finish: r.finish as Book["finish"],
@@ -53,7 +54,14 @@ function toBook(r: Row): Book {
   };
 }
 
-export type RecommendInput = Omit<Row, "id">;
+export type RecommendInput = Omit<Row, "id" | "recommender" | "note"> & {
+  recommender: string;
+  note: string | null;
+};
+
+// Only the book itself is publicly readable.
+const PUBLIC_COLUMNS =
+  "id,title,author,cover,year,publisher,binding,finish,spine,band,ink,face,caps,width,height,lean,depth,wear";
 
 export function useRecommendations() {
   const [recommendations, setRecommendations] = useState<Book[]>([]);
@@ -63,7 +71,7 @@ export function useRecommendations() {
     let alive = true;
     void supabase
       .from("recommendations")
-      .select("*")
+      .select(PUBLIC_COLUMNS)
       .order("created_at", { ascending: false })
       .limit(200)
       .then(({ data }) => {
@@ -78,10 +86,11 @@ export function useRecommendations() {
     const { data, error } = await supabase
       .from("recommendations")
       .insert(input as never)
-      .select()
+      .select(PUBLIC_COLUMNS)
       .single();
     if (error) throw new Error(error.message);
-    const book = toBook(data as unknown as Row);
+    // The sender still sees their own name and note until they leave the page.
+    const book = toBook({ ...(data as unknown as Row), recommender: input.recommender, note: input.note });
     setRecommendations((prev) => [book, ...prev]);
     setJustAdded(book.id);
     window.setTimeout(() => setJustAdded(null), 1400);
