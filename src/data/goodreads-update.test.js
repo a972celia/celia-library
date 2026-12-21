@@ -3,6 +3,7 @@ import { books } from "./books";
 import { toRead } from "./toRead";
 import midnightTrainCover from "../assets/midnight-train-goodreads.asset.json";
 import streetwiseCover from "../assets/streetwise-goodreads.asset.json";
+import godOfWoodsCover from "../assets/god-of-the-woods.asset.json";
 
 describe("October 2026 Goodreads update", () => {
   test("uses the verified Goodreads cover for The Midnight Train", () => {
@@ -75,10 +76,10 @@ describe("November 2026 Goodreads update", () => {
 });
 
 describe("December 2026 Goodreads update", () => {
-  test("has 123 read, 2 currently reading, and 37 to-read", () => {
-    expect(books).toHaveLength(125);
+  test("has 125 read, 2 currently reading, and 35 to-read", () => {
+    expect(books).toHaveLength(127);
     expect(books.filter((b) => b.finished === "Currently reading")).toHaveLength(2);
-    expect(toRead).toHaveLength(37);
+    expect(toRead).toHaveLength(35);
   });
 
   test("finishes Circe in December with a 4.5 rating", () => {
@@ -95,12 +96,13 @@ describe("December 2026 Goodreads update", () => {
     expect(books.find((b) => b.goodreadsId === "211399783")?.rating).toBe(4);
   });
 
-  test("moves How to Win Friends to currently reading", () => {
+  test("finishes How to Win Friends in December with a 3 rating", () => {
     expect(toRead.some((b) => b.goodreadsId === "4865")).toBe(false);
-    expect(books.find((b) => b.goodreadsId === "4865")?.finished).toBe("Currently reading");
+    expect(books.find((b) => b.goodreadsId === "4865")?.finished).toBe("Dec 2026");
+    expect(books.find((b) => b.goodreadsId === "4865")?.rating).toBe(3);
   });
 
-  test("adds the four new to-read books with their reviewed covers", () => {
+  test("retains the four newly imported books' reviewed covers across shelves", () => {
     const expected = new Map([
       ["241434373", "https://covers.openlibrary.org/b/id/15203597-L.jpg"],
       ["242528917", "https://covers.openlibrary.org/b/id/12725772-L.jpg"],
@@ -108,11 +110,39 @@ describe("December 2026 Goodreads update", () => {
       ["247546631", "https://covers.openlibrary.org/b/id/15249914-L.jpg"],
     ]);
     for (const [id, cover] of expected) {
-      expect(toRead.find((b) => b.goodreadsId === id)?.cover).toBe(cover);
+      expect([...books, ...toRead].find((b) => b.goodreadsId === id)?.cover).toBe(cover);
     }
   });
 
   test("removes the book no longer present in the export", () => {
     expect([...books, ...toRead].some((b) => b.goodreadsId === "60222414")).toBe(false);
+  });
+});
+
+describe("December 21 Goodreads update", () => {
+  test("moves Mad Mabel to the main shelf, finished December and rated 5", () => {
+    expect(toRead.some((b) => b.goodreadsId === "231127044")).toBe(false);
+    const book = books.find((b) => b.goodreadsId === "231127044");
+    expect(book?.finished).toBe("Dec 2026");
+    expect(book?.rating).toBe(5);
+    expect(book?.cover).toBe("https://covers.openlibrary.org/b/id/15149022-L.jpg");
+  });
+
+  test("moves Taipei Story to currently reading without losing its cover", () => {
+    expect(toRead.some((b) => b.goodreadsId === "247546631")).toBe(false);
+    const book = books.find((b) => b.goodreadsId === "247546631");
+    expect(book?.finished).toBe("Currently reading");
+    expect(book?.cover).toBe("https://covers.openlibrary.org/b/id/15249914-L.jpg");
+  });
+
+  test("adds The God of the Woods to the to-read shelf with its cover", () => {
+    const book = toRead.find((b) => b.goodreadsId === "199698485");
+    expect(book?.title).toBe("The God of the Woods");
+    expect(book?.finished).toBe("Want to read");
+    expect(book?.cover).toBe(godOfWoodsCover.url);
+  });
+
+  test("removes Battle Hymn of the Tiger Mother, absent from the latest export", () => {
+    expect([...books, ...toRead].some((b) => b.goodreadsId === "9160695")).toBe(false);
   });
 });

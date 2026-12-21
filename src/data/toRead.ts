@@ -1,8 +1,36 @@
-// Generated from goodreads_library_export-4.csv — the to-read shelf.
+// Generated from goodreads_library_export-5.csv — the to-read shelf.
 
 import type { Book } from "./books";
+import godOfWoodsCover from "@/assets/god-of-the-woods.asset.json";
 
 export const toRead: Book[] = [
+  {
+    "id": "gr-199698485",
+    "goodreadsId": "199698485",
+    "title": "The God of the Woods",
+    "author": "Liz    Moore",
+    "genres": [
+      "Mystery & Thriller",
+      "Fiction"
+    ],
+    "cover": godOfWoodsCover.url,
+    "year": 2024,
+    "blurb": "The God of the Woods by Liz Moore.",
+    "rating": 0,
+    "finished": "Want to read",
+    "publisher": "Riverhead Books",
+    "binding": "mass",
+    "finish": "gloss",
+    "spine": "#656c4a",
+    "ink": "#faf7f0",
+    "face": "mono",
+    "caps": true,
+    "width": 26,
+    "height": 219,
+    "lean": 4.7,
+    "depth": 0.1,
+    "wear": 0.2
+  },
   {
     "id": "gr-241434373",
     "goodreadsId": "241434373",
@@ -82,32 +110,6 @@ export const toRead: Book[] = [
     "wear": 0.26
   },
   {
-    "id": "gr-247546631",
-    "goodreadsId": "247546631",
-    "title": "Taipei Story",
-    "author": "R.F. Kuang",
-    "genres": [
-      "Fiction"
-    ],
-    "cover": "https://covers.openlibrary.org/b/id/15249914-L.jpg",
-    "year": 2026,
-    "blurb": "Taipei Story by R.F. Kuang.",
-    "rating": 0,
-    "finished": "Want to read",
-    "publisher": "William Morrow",
-    "binding": "hardcover",
-    "finish": "gloss",
-    "spine": "#1b2b3c",
-    "ink": "#faf7f0",
-    "face": "mono",
-    "caps": false,
-    "width": 19,
-    "height": 232,
-    "lean": -3.1,
-    "depth": 3.5,
-    "wear": 0.24
-  },
-  {
     "id": "gr-4406",
     "genres": [
       "Fiction"
@@ -130,33 +132,6 @@ export const toRead: Book[] = [
     "author": "John Steinbeck",
     "year": 1952,
     "publisher": "Penguin Books",
-    "rating": 0,
-    "finished": "Want to read"
-  },
-  {
-    "id": "gr-231127044",
-    "genres": [
-      "Mystery & Thriller",
-      "Fiction"
-    ],
-    "cover": "https://covers.openlibrary.org/b/id/15149022-L.jpg",
-    "blurb": "Mad Mabel by Sally Hepworth.",
-    "binding": "paperback",
-    "finish": "gloss",
-    "spine": "#96c5b4",
-    "ink": "#241f19",
-    "face": "sans",
-    "caps": true,
-    "width": 18,
-    "height": 217,
-    "lean": -4.7,
-    "depth": -0.1,
-    "wear": 0.33,
-    "goodreadsId": "231127044",
-    "title": "Mad Mabel",
-    "author": "Sally Hepworth",
-    "year": 2025,
-    "publisher": "St. Martin's Press",
     "rating": 0,
     "finished": "Want to read"
   },
@@ -430,33 +405,6 @@ export const toRead: Book[] = [
     "depth": 1.6,
     "wear": 0.17,
     "goodreadsId": "18077875"
-  },
-  {
-    "id": "tr-battle-hymn-of-the-tiger-mothe-46",
-    "title": "Battle Hymn of the Tiger Mother",
-    "author": "Amy  Chua",
-    "genres": [
-      "Nonfiction"
-    ],
-    "cover": "https://covers.openlibrary.org/b/id/6678371-L.jpg",
-    "year": 2011,
-    "blurb": "Amy Chua's daughters, Sophia and Louisa (Lulu) were polite, interesting and helpful; they had perfect school marks and exceptional abilities. The Chinese parenting model certainly seemed to produce results. But what happens when a screaming child, who would sooner freeze outside in the cold than be forced to play the piano, confronts you? BATTLE HYMN OF THE TIGER MOTHER is a story about a mother, two daughters, and two dogs. It was supposed to be a story of how Chinese parents are better at raising kids than Wester",
-    "rating": 0,
-    "finished": "Want to read",
-    "publisher": "Penguin Press",
-    "binding": "mass",
-    "finish": "matte",
-    "spine": "#fdfdf7",
-    "band": "#f2141b",
-    "ink": "#241f19",
-    "face": "serif",
-    "caps": false,
-    "width": 16,
-    "height": 204,
-    "lean": -1.5,
-    "depth": -3.5,
-    "wear": 0.2,
-    "goodreadsId": "9160695"
   },
   {
     "id": "tr-running-on-empty-overcome-your-0",

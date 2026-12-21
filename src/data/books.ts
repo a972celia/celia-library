@@ -1,4 +1,4 @@
-// Generated from goodreads_library_export-4.csv — real library data.
+// Generated from goodreads_library_export-5.csv — real library data.
 import midnightTrainCover from "@/assets/midnight-train-goodreads.asset.json";
 import streetwiseCover from "@/assets/streetwise-goodreads.asset.json";
 
@@ -32,6 +32,59 @@ export type Book = {
 
 export const books: Book[] = [
   {
+    "id": "gr-231127044",
+    "genres": [
+      "Mystery & Thriller",
+      "Fiction"
+    ],
+    "cover": "https://covers.openlibrary.org/b/id/15149022-L.jpg",
+    "blurb": "Mad Mabel by Sally Hepworth.",
+    "binding": "paperback",
+    "finish": "gloss",
+    "spine": "#96c5b4",
+    "ink": "#241f19",
+    "face": "sans",
+    "caps": true,
+    "width": 18,
+    "height": 217,
+    "lean": -4.7,
+    "depth": -0.1,
+    "wear": 0.33,
+    "goodreadsId": "231127044",
+    "title": "Mad Mabel",
+    "author": "Sally Hepworth",
+    "year": 2025,
+    "publisher": "St. Martin's Press",
+    "rating": 5,
+    "finished": "Dec 2026"
+  },
+  {
+    "id": "gr-247546631",
+    "goodreadsId": "247546631",
+    "title": "Taipei Story",
+    "author": "R.F. Kuang",
+    "genres": [
+      "Fiction"
+    ],
+    "cover": "https://covers.openlibrary.org/b/id/15249914-L.jpg",
+    "year": 2026,
+    "blurb": "Taipei Story by R.F. Kuang.",
+    "rating": 0,
+    "finished": "Currently reading",
+    "publisher": "William Morrow",
+    "binding": "hardcover",
+    "finish": "gloss",
+    "spine": "#1b2b3c",
+    "ink": "#faf7f0",
+    "face": "mono",
+    "caps": false,
+    "width": 19,
+    "height": 232,
+    "lean": -3.1,
+    "depth": 3.5,
+    "wear": 0.24
+  },
+  {
     "id": "tr-how-to-win-friends-influence-p-7",
     "title": "How to Win Friends & Influence People",
     "author": "Dale Carnegie",
@@ -41,8 +94,8 @@ export const books: Book[] = [
     "cover": "https://covers.openlibrary.org/b/isbn/9780671027032-L.jpg",
     "year": 1936,
     "blurb": "Available for the first time ever in trade paperback, Dale Carnegie's enduring classic, the inspirational personal development guide that shows how to achieve lifelong success. One of the top-selling books of all time, \"How to Win Friends & Influence People\" has sold more than 15 million copies in all its editions.",
-    "rating": 0,
-    "finished": "Currently reading",
+    "rating": 3,
+    "finished": "Dec 2026",
     "publisher": "Gallery Books",
     "binding": "paperback",
     "finish": "matte",
