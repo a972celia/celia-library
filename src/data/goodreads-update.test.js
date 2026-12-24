@@ -4,6 +4,7 @@ import { toRead } from "./toRead";
 import midnightTrainCover from "../assets/midnight-train-goodreads.asset.json";
 import streetwiseCover from "../assets/streetwise-goodreads.asset.json";
 import godOfWoodsCover from "../assets/god-of-the-woods.asset.json";
+import untetheredSoulCover from "../assets/untethered-soul-goodreads.asset.json";
 
 describe("October 2026 Goodreads update", () => {
   test("uses the verified Goodreads cover for The Midnight Train", () => {
@@ -57,7 +58,7 @@ describe("October 2026 Goodreads update", () => {
   test("stores unique Goodreads identities across both shelves", () => {
     const ids = [...books, ...toRead].map((book) => book.goodreadsId);
     expect(ids.every(Boolean)).toBe(true);
-    expect(new Set(ids).size).toBe(162);
+    expect(new Set(ids).size).toBe(163);
   });
 });
 describe("November 2026 Goodreads update", () => {
@@ -76,10 +77,10 @@ describe("November 2026 Goodreads update", () => {
 });
 
 describe("December 2026 Goodreads update", () => {
-  test("has 125 read, 2 currently reading, and 35 to-read", () => {
+  test("has 126 read, 1 currently reading, and 36 to-read", () => {
     expect(books).toHaveLength(127);
-    expect(books.filter((b) => b.finished === "Currently reading")).toHaveLength(2);
-    expect(toRead).toHaveLength(35);
+    expect(books.filter((b) => b.finished === "Currently reading")).toHaveLength(1);
+    expect(toRead).toHaveLength(36);
   });
 
   test("finishes Circe in December with a 4.5 rating", () => {
@@ -128,10 +129,9 @@ describe("December 21 Goodreads update", () => {
     expect(book?.cover).toBe("https://covers.openlibrary.org/b/id/15149022-L.jpg");
   });
 
-  test("moves Taipei Story to currently reading without losing its cover", () => {
+  test("keeps Taipei Story on the main shelf without losing its cover", () => {
     expect(toRead.some((b) => b.goodreadsId === "247546631")).toBe(false);
     const book = books.find((b) => b.goodreadsId === "247546631");
-    expect(book?.finished).toBe("Currently reading");
     expect(book?.cover).toBe("https://covers.openlibrary.org/b/id/15249914-L.jpg");
   });
 
@@ -144,6 +144,21 @@ describe("December 21 Goodreads update", () => {
 
   test("removes Battle Hymn of the Tiger Mother, absent from the latest export", () => {
     expect([...books, ...toRead].some((b) => b.goodreadsId === "9160695")).toBe(false);
+  });
+});
+
+describe("December 24 Goodreads update", () => {
+  test("finishes Taipei Story in December with a 3.25 rating", () => {
+    const book = books.find((b) => b.goodreadsId === "247546631");
+    expect(book?.finished).toBe("Dec 2026");
+    expect(book?.rating).toBe(3.25);
+  });
+
+  test("adds The Untethered Soul to the to-read shelf with its Goodreads cover", () => {
+    const book = toRead.find((b) => b.goodreadsId === "1963638");
+    expect(book?.title).toBe("The Untethered Soul: The Journey Beyond Yourself");
+    expect(book?.finished).toBe("Want to read");
+    expect(book?.cover).toBe(untetheredSoulCover.url);
   });
 });
 

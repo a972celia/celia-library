@@ -1,4 +1,4 @@
-// Generated from goodreads_library_export-5.csv — real library data.
+// Generated from goodreads_library_export-6.csv — real library data.
 import midnightTrainCover from "@/assets/midnight-train-goodreads.asset.json";
 import streetwiseCover from "@/assets/streetwise-goodreads.asset.json";
 
@@ -69,8 +69,8 @@ export const books: Book[] = [
     "cover": "https://covers.openlibrary.org/b/id/15249914-L.jpg",
     "year": 2026,
     "blurb": "Taipei Story by R.F. Kuang.",
-    "rating": 0,
-    "finished": "Currently reading",
+    "rating": 3.25,
+    "finished": "Dec 2026",
     "publisher": "William Morrow",
     "binding": "hardcover",
     "finish": "gloss",

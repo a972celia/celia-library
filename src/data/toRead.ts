@@ -1,9 +1,36 @@
-// Generated from goodreads_library_export-5.csv — the to-read shelf.
+// Generated from goodreads_library_export-6.csv — the to-read shelf.
 
 import type { Book } from "./books";
 import godOfWoodsCover from "@/assets/god-of-the-woods.asset.json";
+import untetheredSoulCover from "@/assets/untethered-soul-goodreads.asset.json";
 
 export const toRead: Book[] = [
+  {
+    "id": "gr-1963638",
+    "goodreadsId": "1963638",
+    "title": "The Untethered Soul: The Journey Beyond Yourself",
+    "author": "Michael A. Singer",
+    "genres": [
+      "Nonfiction"
+    ],
+    "cover": untetheredSoulCover.url,
+    "year": 2007,
+    "blurb": "The Untethered Soul: The Journey Beyond Yourself by Michael A. Singer.",
+    "rating": 0,
+    "finished": "Want to read",
+    "publisher": "New Harbinger Publications",
+    "binding": "paperback",
+    "finish": "matte",
+    "spine": "#a8d4d6",
+    "ink": "#241f19",
+    "face": "mono",
+    "caps": false,
+    "width": 16,
+    "height": 212,
+    "lean": -3.7,
+    "depth": -4.4,
+    "wear": 0.25
+  },
   {
     "id": "gr-199698485",
     "goodreadsId": "199698485",
